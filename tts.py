@@ -52,3 +52,18 @@ async def synthesize(text: str, output_path: str, voice: str = "nova") -> bool:
     except Exception as e:
         logger.error(f"TTS error: {e}")
         return False
+
+
+async def get_duration_seconds(filepath: str) -> float:
+    """Get audio duration using sox soxi."""
+    try:
+        proc = await asyncio.create_subprocess_exec(
+            "soxi", "-D", filepath,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE
+        )
+        stdout, _ = await proc.communicate()
+        return float(stdout.decode().strip())
+    except Exception:
+        # fallback: estimate from word count
+        return 2.0
