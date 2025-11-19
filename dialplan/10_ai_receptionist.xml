@@ -1,13 +1,15 @@
 <!--
-  Route inbound DID to ESL bridge
-  Place in /etc/freeswitch/dialplan/default/
+  FreeSWITCH Dialplan — AI Receptionist Bridge
+  Place in: /etc/freeswitch/dialplan/default/10_ai_receptionist.xml
 -->
 <include>
   <context name="default">
     <extension name="ai-receptionist">
       <condition field="destination_number" expression="^(\+39\d{10})$">
-        <!-- Lock to G.711 - carrier doesn't support wideband -->
         <action application="set" data="absolute_codec_string=PCMU@8000h@20i"/>
+        <!-- jitter buffer - helps with packet reordering on flaky connections -->
+        <action application="set" data="jitterbuffer_msec=60:120:20"/>
+        <action application="set" data="execute_on_answer=silence_stream://-1"/>
         <action application="socket" data="127.0.0.1:8084 async full"/>
       </condition>
     </extension>
