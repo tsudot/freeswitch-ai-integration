@@ -1,0 +1,18 @@
+[Unit]
+Description=FreeSWITCH AI Bridge
+After=network.target freeswitch.service
+Requires=freeswitch.service
+
+[Service]
+Type=simple
+User=freeswitch
+WorkingDirectory=/opt/fs-ai-bridge
+ExecStart=/usr/bin/python3 /opt/fs-ai-bridge/bridge.py
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+EnvironmentFile=/opt/fs-ai-bridge/.env
+
+[Install]
+WantedBy=multi-user.target
