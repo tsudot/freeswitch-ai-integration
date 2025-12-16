@@ -23,3 +23,9 @@ with background noise, this filters ~15% of turns but avoids garbage responses
 from the LLM.
 
 If you're seeing too many "Scusa, non ho capito" responses, try lowering to 0.4.
+
+## Security
+
+**Change the default ESL password** (`ClueCon`) before deploying.
+Edit `/etc/freeswitch/autoload_configs/event_socket.conf.xml` and set a strong password.
+Update `FS_ESL_PASSWORD` in your `.env` to match.
