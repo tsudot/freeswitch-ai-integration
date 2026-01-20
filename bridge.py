@@ -37,7 +37,7 @@ class BridgeConfig:
     max_turns: int = 20
     stt_confidence_threshold: float = 0.5
     max_record_seconds: int = 15
-    silence_seconds: int = 3
+    silence_seconds: int = 3  # 3s works well - 5s was too slow
 
 config = BridgeConfig()
 
