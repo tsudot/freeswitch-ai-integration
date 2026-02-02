@@ -13,6 +13,7 @@ RestartSec=5s
 StandardOutput=journal
 StandardError=journal
 EnvironmentFile=/opt/fs-ai-bridge/.env
+LimitNOFILE=65536
 
 [Install]
 WantedBy=multi-user.target
