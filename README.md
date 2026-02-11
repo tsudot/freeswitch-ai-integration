@@ -91,3 +91,9 @@ Change the default ESL password (`ClueCon`) in FreeSWITCH config before deployin
 - [ ] ESL password rotated from default
 - [ ] systemd service enabled with restart policy
 - [ ] Test with real PSTN number before go-live
+
+## Known limitations
+
+- No concurrent call limit (relies on server resources)
+- TTS playback timing is estimated, not exact (using word count heuristic)
+- FreeSWITCH `record` app blocks ESL until silence detected — consider `uuid_record` for non-blocking
